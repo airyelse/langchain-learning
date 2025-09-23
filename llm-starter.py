@@ -2,6 +2,15 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, Base
 from langchain_core.tools import tool
 from langchain_ollama import ChatOllama
 from typing import List
+import mysql.connector
+
+# 连接数据库
+conn = mysql.connector.connect(
+    host="10.0.5.152",  # 数据库主机名
+    user="root",  # 用户名
+    password="IpgVJhy6pM",  # 密码
+    database="oab"  # 要连接的数据库名
+)
 
 
 @tool
@@ -19,7 +28,6 @@ llm = ChatOllama(
     model="qwen3:32b",
     temperature=0,
 ).bind_tools([calculator])
-
 
 # ========== 对话历史 ==========
 # 使用 BaseMessage 类型注解，它是所有消息类型的基类
